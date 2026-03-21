@@ -1,0 +1,12 @@
+inherits: base_toy.yaml
+exp_name: perturb_toy_smoke
+
+perturb:
+  repeats: 1
+  strength: 0.02
+  mode: segmented
+  segments:
+    - [0, 3]
+    - [4, 7]
+  target_submodule: qkv
+  types: [add_noise]

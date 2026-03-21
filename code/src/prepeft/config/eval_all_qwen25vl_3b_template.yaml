@@ -1,0 +1,50 @@
+exp_name: eval_all_qwen25vl_3b_template
+seed: 1234
+
+model:
+  type: qwen25_vl_hf
+  snapshot_dir: /ABS/PATH/TO/Qwen2.5-VL-3B
+  device: cuda
+  dtype: bfloat16
+  answer_only: true
+
+eval:
+  repeats: 1
+  save_predictions: false
+  benches:
+    - bench: chartqa
+      hf_id: HuggingFaceM4/ChartQA
+      split: test
+      max_new_tokens: 64
+      streaming: false
+    - bench: ocr_vqa
+      hf_id: howard-hou/OCR-VQA
+      split: test
+      max_new_tokens: 64
+      streaming: true
+    - bench: hallusionbench
+      hf_id: lmms-lab/HallusionBench
+      split: image
+      max_new_tokens: 32
+      streaming: false
+    - bench: scienceqa
+      hf_id: lmms-lab/ScienceQA
+      subset: ScienceQA-IMG
+      split: test
+      max_new_tokens: 32
+      streaming: false
+    - bench: realworldqa
+      hf_id: lmms-lab/RealWorldQA
+      split: test
+      max_new_tokens: 32
+      streaming: false
+    - bench: mmbench
+      hf_id: HuggingFaceM4/MMBench
+      split: validation
+      max_new_tokens: 32
+      streaming: false
+    - bench: mmstar
+      hf_id: Lin-Chen/MMStar
+      split: val
+      max_new_tokens: 32
+      streaming: false

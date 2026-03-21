@@ -1,0 +1,8 @@
+inherits: base_toy.yaml
+exp_name: stats_qkv_toy
+
+stats:
+  target: qkv
+  metrics: [variance, l1, l2, fro, inf, cond]
+  normalize: true
+  plot: true

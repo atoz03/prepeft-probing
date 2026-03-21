@@ -1,0 +1,6 @@
+exp_name: plot_tables_from_perturb_layerwise_template
+
+plot:
+  kind: perturb_layerwise
+  input_run_dirs:
+    - /ABS/PATH/TO/perturb_run_dir

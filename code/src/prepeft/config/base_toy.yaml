@@ -1,0 +1,22 @@
+exp_name: toy
+seed: 1234
+device: cpu
+
+model:
+  type: toy
+  n_layers: 24
+  d_model: 64
+  n_heads: 4
+  d_ff: 128
+  n_classes: 8
+
+data:
+  n_train: 256
+  n_eval: 128
+  batch_size: 32
+  seq_len: 8
+
+train:
+  steps: 30
+  lr: 0.01
+  weight_decay: 0.0

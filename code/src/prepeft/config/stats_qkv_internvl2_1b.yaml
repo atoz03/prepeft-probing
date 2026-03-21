@@ -1,0 +1,13 @@
+exp_name: stats_qkv_internvl2_1b
+seed: 1234
+device: cpu
+
+model:
+  type: internvl2_hf
+  snapshot_dir: .hf_cache/OpenGVLab__InternVL2-1B
+
+stats:
+  target: qkv
+  metrics: [variance, l1, l2, fro, inf, cond]
+  normalize: true
+  plot: true

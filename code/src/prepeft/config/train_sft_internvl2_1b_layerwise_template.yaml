@@ -1,0 +1,31 @@
+exp_name: train_sft_internvl2_1b_layerwise_template
+seed: 1234
+
+model:
+  type: internvl2_hf
+  snapshot_dir: .hf_cache/OpenGVLab__InternVL2-1B
+  device: cuda
+  dtype: bfloat16
+  max_num_tiles: 12
+  image_size: 448
+
+train:
+  mixture_jsonl: /ABS/PATH/TO/mixture.jsonl
+  batch_size: 1
+  grad_accum: 8
+  steps: 200
+  lr: 1.0e-4
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  max_length: 2048
+  log_every: 10
+
+tuning:
+  method: lora
+  layer_idx: 0
+  target_submodule: qkv
+  lora:
+    r: 32
+    alpha: 32
+    dropout: 0.0
+  vera_r: 32

@@ -1,0 +1,58 @@
+[project]
+name = "prepeft"
+version = "0.1.0"
+description = "用于 pre-PEFT 统计/扰动/逐层 PEFT 的可复现实验框架（含 toy 跑通链路）"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "pyyaml>=6.0.1",
+  "matplotlib>=3.7",
+  "pandas>=2.0",
+  "safetensors>=0.4",
+  "torch>=2.1",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "ruff>=0.4",
+]
+hf = [
+  "huggingface-hub>=0.22",
+]
+bench = [
+  "datasets>=2.18",
+  "pillow>=10.0",
+]
+internvl2 = [
+  # 为了支持“同一套框架双模型（InternVL2 + Qwen2.5-VL）”，这里不再强 pin transformers 版本；
+  # 如果你需要与历史结果严格对齐，可在环境中手动固定 transformers==4.37.2。
+  "transformers>=4.37.2",
+  "timm==0.9.16",
+  "einops>=0.7",
+  "torchvision>=0.18",
+  "pillow>=10.0",
+  "accelerate>=0.28",
+]
+qwen25vl = [
+  # Qwen2.5-VL 的 config.json 标注 transformers_version=4.41.2
+  "transformers>=4.41.2",
+  "torchvision>=0.18",
+  "pillow>=10.0",
+  "accelerate>=0.28",
+]
+
+[project.scripts]
+prepeft = "prepeft.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

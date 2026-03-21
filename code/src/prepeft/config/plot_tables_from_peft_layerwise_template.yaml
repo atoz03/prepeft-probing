@@ -1,0 +1,5 @@
+exp_name: plot_tables_from_peft_layerwise_template
+
+plot:
+  kind: peft_layerwise
+  input_run_dir: /ABS/PATH/TO/peft_layerwise_run_dir

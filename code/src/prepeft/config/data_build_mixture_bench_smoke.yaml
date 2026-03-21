@@ -1,0 +1,55 @@
+exp_name: data_build_mixture_bench_smoke
+seed: 1234
+
+data:
+  build_mixture:
+    seed: 1234
+    dedup:
+      enabled: true
+      by_text: true
+      by_image: true
+    sources:
+      - name: chartqa_small
+        type: hf_eval_compat
+        bench: chartqa
+        hf_id: HuggingFaceM4/ChartQA
+        split: train
+        sample_n: 8
+      - name: ocr_vqa_small
+        type: hf_eval_compat
+        bench: ocr_vqa
+        hf_id: howard-hou/OCR-VQA
+        split: train
+        limit: 2
+        streaming: true
+      - name: hallusionbench_small
+        type: hf_eval_compat
+        bench: hallusionbench
+        hf_id: lmms-lab/HallusionBench
+        split: image
+        sample_n: 8
+      - name: scienceqa_small
+        type: hf_eval_compat
+        bench: scienceqa
+        hf_id: lmms-lab/ScienceQA
+        subset: ScienceQA-IMG
+        split: train
+        sample_n: 8
+      - name: realworldqa_small
+        type: hf_eval_compat
+        bench: realworldqa
+        hf_id: lmms-lab/RealWorldQA
+        split: train
+        sample_n: 8
+      - name: mmbench_small
+        type: hf_eval_compat
+        bench: mmbench
+        hf_id: HuggingFaceM4/MMBench
+        split: train
+        sample_n: 8
+      - name: mmstar_small
+        type: hf_eval_compat
+        bench: mmstar
+        hf_id: Lin-Chen/MMStar
+        split: train
+        sample_n: 8

@@ -1,0 +1,13 @@
+exp_name: stats_qkv_qwen25vl_3b
+seed: 1234
+device: cpu
+
+model:
+  type: qwen25_vl_hf
+  snapshot_dir: /ABS/PATH/TO/Qwen2.5-VL-3B
+
+stats:
+  target: qkv
+  metrics: [variance, l1, l2, fro, inf, cond]
+  normalize: true
+  plot: true

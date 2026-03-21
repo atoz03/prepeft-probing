@@ -1,0 +1,70 @@
+exp_name: peft_layerwise_internvl2_1b_template
+seed: 1234
+
+model:
+  type: internvl2_hf
+  snapshot_dir: .hf_cache/OpenGVLab__InternVL2-1B
+  device: cuda
+  dtype: bfloat16
+  max_num_tiles: 12
+  image_size: 448
+
+train:
+  mixture_jsonl: /ABS/PATH/TO/mixture.jsonl
+  batch_size: 1
+  grad_accum: 8
+  steps: 200
+  lr: 1.0e-4
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  max_length: 2048
+
+peft:
+  method: lora
+  target_submodule: qkv
+  layers: 0-23
+  repeats: 3
+  lora:
+    r: 32
+    alpha: 32
+    dropout: 0.0
+  vera_r: 32
+
+eval:
+  benches:
+    - bench: chartqa
+      hf_id: HuggingFaceM4/ChartQA
+      split: test
+      max_new_tokens: 64
+      streaming: false
+    - bench: ocr_vqa
+      hf_id: howard-hou/OCR-VQA
+      split: test
+      max_new_tokens: 64
+      streaming: true
+    - bench: hallusionbench
+      hf_id: lmms-lab/HallusionBench
+      split: image
+      max_new_tokens: 16
+      streaming: false
+    - bench: scienceqa
+      hf_id: lmms-lab/ScienceQA
+      subset: ScienceQA-IMG
+      split: test
+      max_new_tokens: 16
+      streaming: false
+    - bench: realworldqa
+      hf_id: lmms-lab/RealWorldQA
+      split: test
+      max_new_tokens: 16
+      streaming: false
+    - bench: mmbench
+      hf_id: HuggingFaceM4/MMBench
+      split: validation
+      max_new_tokens: 16
+      streaming: false
+    - bench: mmstar
+      hf_id: Lin-Chen/MMStar
+      split: val
+      max_new_tokens: 16
+      streaming: false

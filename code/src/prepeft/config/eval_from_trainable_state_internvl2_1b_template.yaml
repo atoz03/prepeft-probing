@@ -1,0 +1,32 @@
+exp_name: eval_from_trainable_state_internvl2_1b_template
+seed: 1234
+
+model:
+  type: internvl2_hf
+  snapshot_dir: .hf_cache/OpenGVLab__InternVL2-1B
+  device: cuda
+  dtype: bfloat16
+  max_num_tiles: 12
+  image_size: 448
+
+eval:
+  repeats: 1
+  save_predictions: false
+  benches:
+    - bench: mmstar
+      hf_id: Lin-Chen/MMStar
+      split: val
+      max_new_tokens: 16
+      streaming: false
+
+eval_from_trainable_state:
+  trainable_state_path: /ABS/PATH/TO/trainable_states/layer0_repeat0.pt
+  method: lora
+  layer: 0
+  target_submodule: qkv
+  lora_r: 32
+  lora_alpha: 32
+  lora_dropout: 0.0
+  vera_r: 32
+  train_lm_head: false
+  strict_load: true

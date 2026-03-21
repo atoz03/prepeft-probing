@@ -1,0 +1,12 @@
+inherits: base_toy.yaml
+exp_name: peft_layerwise_toy
+
+peft:
+  repeats: 3
+  method: lora
+  target_submodule: qkv
+  layers: "0-23"
+  lora:
+    r: 32
+    alpha: 32
+    dropout: 0.0

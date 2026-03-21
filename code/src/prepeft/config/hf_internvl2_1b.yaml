@@ -1,0 +1,5 @@
+exp_name: hf_internvl2_1b
+hf:
+  repo_id: OpenGVLab/InternVL2-1B
+  revision: null
+  local_dir: .hf_cache/OpenGVLab__InternVL2-1B

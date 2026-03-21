@@ -1,0 +1,13 @@
+inherits: base_toy.yaml
+exp_name: perturb_toy
+
+perturb:
+  repeats: 3
+  strength: 0.05
+  mode: segmented
+  segments:
+    - [0, 7]
+    - [8, 15]
+    - [16, 23]
+  target_submodule: qkv
+  types: [add_noise, mul_noise, linear_noise, act_noise, path_noise]
